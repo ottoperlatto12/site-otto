@@ -31,6 +31,7 @@ details summary{cursor:pointer;font-weight:700;font-size:19px;padding:22px 0;lis
 @media (max-width:760px){.wrap{padding:0 20px}.nav{display:none !important}.hero h1{font-size:52px !important}}
 </style>
 <style>@media (max-width:760px){h1{font-size:46px !important}h2{font-size:34px !important;overflow-wrap:break-word}header .btn{white-space:nowrap;padding:0 16px !important;font-size:14px !important}header img{height:56px !important}.wa-float span{display:none}.wa-float{padding:0 16px !important}}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}[id]{scroll-margin-top:96px}</style>
+<style>.menu{display:none}@media (max-width:760px){.menu{display:block}header .wrap{gap:10px !important}header .wrap>a:first-child{margin-right:auto}header .btn .ext{display:none}.menu summary{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:12px;list-style:none}.menu summary::-webkit-details-marker{display:none}.menu summary .x{display:none}.menu[open] summary .x{display:block}.menu[open] summary .h{display:none}.menu nav{position:absolute;left:0;right:0;top:100%;background:#F2F3EF;border-top:1px solid #DADBD5;border-bottom:1px solid #DADBD5;box-shadow:0 12px 24px rgba(0,0,0,0.15);padding:8px 20px 16px;max-height:calc(100vh - 84px);overflow-y:auto}.menu nav a{display:flex;align-items:center;min-height:52px;font-size:18px;font-weight:500;color:#111;text-decoration:none;border-bottom:1px solid #DADBD5}.menu nav a:last-child{border-bottom:0}.menu nav a[aria-current]{font-weight:700}}</style>
 </head>
 <body>
 <div style="font-family: Inter, sans-serif; color: #111; background: #F2F3EF; line-height: 1.5; position: relative">
@@ -50,12 +51,22 @@ details summary{cursor:pointer;font-weight:700;font-size:19px;padding:22px 0;lis
 <a href="/taf">TAF e curso</a>
 <a href="/como-funciona#duvidas">Dúvidas</a>
 </nav>
-<a class="btn" href="https://wa.me/5511983078284?text=Oi%20Otto%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20acompanhamento." target="_blank" rel="noopener" style="min-height: 44px; font-size: 15px">Chamar no WhatsApp</a>
+<a class="btn" href="https://wa.me/5511983078284?text=Oi%20Otto%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20acompanhamento." target="_blank" rel="noopener" style="min-height: 44px; font-size: 15px" aria-label="Chamar no WhatsApp"><span><span class="ext">Chamar no </span>WhatsApp</span></a>
+<details class="menu">
+<summary aria-label="Menu"><svg class="h" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg><svg class="x" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></summary>
+<nav aria-label="Menu do celular">
+<a href="/">Início</a>
+<a href="/como-funciona" aria-current="page">Como funciona</a>
+<a href="/como-funciona#planos">Planos</a>
+<a href="/taf">TAF e curso</a>
+<a href="/como-funciona#duvidas">Dúvidas</a>
+</nav>
+</details>
 </div>
 </header>
 
 <section style="padding: 0">
-<div class="wrap" style="padding-top: 88px; padding-bottom: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center">
+<div class="wrap" style="padding-top: 88px; padding-bottom: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 56px; align-items: center">
 <div>
 <p style="margin: 0 0 20px; font-weight: 700; letter-spacing: 3px; font-size: 14px; color: #555">COMO FUNCIONA</p>
 <h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 72px; line-height: 1.02; text-transform: uppercase; max-width: 900px">Do primeiro contato até a MANUTENÇÃO</h1>
@@ -140,7 +151,7 @@ details summary{cursor:pointer;font-weight:700;font-size:19px;padding:22px 0;lis
 </section>
 
 <section style="background: #E7E8E2">
-<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center; padding-top: 96px; padding-bottom: 96px">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 56px; align-items: center; padding-top: 96px; padding-bottom: 96px">
 <div>
 <p style="margin: 0 0 16px; font-weight: 700; letter-spacing: 3px; font-size: 14px; color: #555">AVALIAÇÃO FÍSICA</p>
 <h2 style="margin: 0 0 24px; font-family: Anton, sans-serif; font-weight: 400; font-size: 52px; line-height: 1.05; text-transform: uppercase">Adipômetro e fita. Sem bioimpedância.</h2>
@@ -250,5 +261,12 @@ details summary{cursor:pointer;font-weight:700;font-size:19px;padding:22px 0;lis
 </footer>
 
 </div>
+<script>
+(function(){var m=document.querySelector('.menu');if(!m)return;
+m.addEventListener('click',function(e){if(e.target.closest('nav a'))m.open=false});
+document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
+})();
+</script>
 </body>
 </html>
